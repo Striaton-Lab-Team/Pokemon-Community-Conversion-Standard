@@ -1973,15 +1973,17 @@ static const u8 localization_charset_indices[]{
     0, // gen 1 JPN
     1, // gen 1 ENG
     2, // gen 1 FR/GER
-    2, // gen 1 FR/GER
     3, // gen 1 ITA/SPA
+    2, // gen 1 FR/GER
+    0, // This value does not exist in the "official" Language enum!!
     3, // gen 1 ITA/SPA
     0, // gen 1 KOR -> JPN (unused in gen 1)
     0, // gen 2 JPN
     1, // gen 2 ENG
     2, // gen 2 FR/GER
-    2, // gen 2 FR/GER
     3, // gen 2 ITA/SPA
+    2, // gen 2 FR/GER
+    0, // This value does not exist in the "official" Language enum!!
     3, // gen 2 ITA/SPA
     0, // gen 2 KOR -> JPN
     0, // gen 3 JPN
@@ -1989,6 +1991,7 @@ static const u8 localization_charset_indices[]{
     1, // gen 3 International
     1, // gen 3 International
     1, // gen 3 International
+    0, // This value does not exist in the "official" Language enum!!
     1, // gen 3 International
     0, // gen 3 KOR -> JPN
 };
