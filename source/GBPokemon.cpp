@@ -977,18 +977,18 @@ bool GBPokemon::convertMoves(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Con
         {
             Species speciesIndexNum = (Species)getSpeciesIndexNumber();
             // Check that the moves are valid
-            if ((speciesIndexNum != SMEARGLE) && (speciesIndexNum != MISSINGNO) &&
-                (speciesIndexNum != TREECKO)) // Ignore Smeargle, MissingNo, and Treecko
+            for (int i = 0; i < 4; i++)
             {
-                for (int i = 0; i < 4; i++)
+                if (pokeTable->can_learn_move(speciesIndexNum, getMove(i)) ||
+                    (speciesIndexNum == SMEARGLE) || 
+                    (speciesIndexNum == MISSINGNO) ||
+                    (speciesIndexNum == TREECKO)) // Ignore Smeargle, MissingNo, and Treecko
                 {
-                    if (pokeTable->can_learn_move(speciesIndexNum, getMove(i)))
                     {
                         newPkmn->setMove(i, getMove(i));       // Add the move
                         newPkmn->setPPUpNum(i, getPPUpNum(i)); // Add the PP Bonuses
                     }
                 }
-            }
 
             // Make sure it has at least one move
             int count = 0;
