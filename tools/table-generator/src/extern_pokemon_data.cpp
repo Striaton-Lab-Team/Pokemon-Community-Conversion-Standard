@@ -2603,7 +2603,7 @@ const u16 gen_3_charsets[2][256]{
 };
 
 const u8 EXP_GROUPS[POKEMON_ARRAY_SIZE] = {
-    0, // Offset the list to remove "off by one" errors
+    0, // MissingNo. (Porygon)
     3, // Bulbasaur
     3, // Ivysaur
     3, // Venusaur
@@ -2858,7 +2858,7 @@ const u8 EXP_GROUPS[POKEMON_ARRAY_SIZE] = {
     3, // Treecko
 };
 const u8 GENDER_RATIO[POKEMON_ARRAY_SIZE] = {
-    0, // Offset the list to remove "off by one" errors
+    7, // MissingNo. (Porygon) [Gender Unknown]
     1, // Bulbasaur         [1♀:7♂]
     1, // Ivysaur           [1♀:7♂]
     1, // Venusaur          [1♀:7♂]
@@ -3114,7 +3114,7 @@ const u8 GENDER_RATIO[POKEMON_ARRAY_SIZE] = {
 
 };
 const bool NUM_ABILITIES[POKEMON_ARRAY_SIZE] = {
-    0, // Offset the list to remove "off by one" errors
+    0, // MissingNo. (Porygon) Trace
     0, // Bulbasaur         Overgrow
     0, // Ivysaur           Overgrow
     0, // Venusaur          Overgrow
@@ -3371,7 +3371,7 @@ const bool NUM_ABILITIES[POKEMON_ARRAY_SIZE] = {
 
 const byte FIRST_MOVES[POKEMON_ARRAY_SIZE] = {
     // Data obtained through PokeAPI
-    0,    // Offset the list to remove "off by one" errors
+    0x21, // MissingNo. (Porygon)         (tackle) - This generally shouldn't matter since MissingNo. always keeps their moves, but just in case.
     0x21, // Bulbasaur       (tackle)
     0x21, // Ivysaur         (tackle)
     0x16, // Venusaur        (vine-whip)
@@ -3627,7 +3627,7 @@ const byte FIRST_MOVES[POKEMON_ARRAY_SIZE] = {
 };
 
 const u16 JPN_NAMES[POKEMON_ARRAY_SIZE][6]{
-    {},                                              // Offset the list to remove "off by one" errors
+    {0x3051, 0x3064, 0x3070, 0x3093, 0x19E},         // MissingNo.
     {0x30D5, 0x30B7, 0x30AE, 0x30C0, 0x30CD, 0x19E}, // Bulbasaur
     {0x30D5, 0x30B7, 0x30AE, 0x30BD, 0x30A6, 0x19E}, // Ivysaur
     {0x30D5, 0x30B7, 0x30AE, 0x30D0, 0x30CA, 0x19E}, // Venusaur
@@ -3882,7 +3882,7 @@ const u16 JPN_NAMES[POKEMON_ARRAY_SIZE][6]{
     {0x30AD, 0x30E2, 0x30EA},                        // Treecko
 };
 
-const u8 POWER_POINTS[252]{
+const u8 POWER_POINTS[256]{
     0,  // Offset the list to remove "off by one" errors
     35, // Pound
     25, // Karate-chop
@@ -4135,6 +4135,7 @@ const u8 POWER_POINTS[252]{
     15, // Rock-smash
     15, // Whirlpool
     10, // Beat-up
+    // The rest will be 0s in order to stop an out of bounds error for glitch moves.
 };
 
 #define ICON_RED 0

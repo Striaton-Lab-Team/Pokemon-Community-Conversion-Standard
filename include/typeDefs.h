@@ -154,7 +154,8 @@ enum Nature
 
 enum Species
 {
-    BULBASAUR = 1,
+    MISSINGNO,
+    BULBASAUR,
     IVYSAUR,
     VENUSAUR,
     CHARMANDER,
@@ -406,7 +407,6 @@ enum Species
     HO_OH,
     CELEBI,
     TREECKO,
-    MISSINGNO = 0xFF,
 };
 
 enum PokeBall

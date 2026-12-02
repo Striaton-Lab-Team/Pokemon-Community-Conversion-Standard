@@ -412,13 +412,9 @@ bool GBPokemon::loadEvent(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Conver
 void GBPokemon::updateValidity()
 {
     byte currSpeciesIndexNumber = getSpeciesIndexNumber();
-    isValid = ((currSpeciesIndexNumber <=
-                       CELEBI || // Checks if the Pokemon is beyond the spported
-                                 // Pokemon, excluding Treecko for now
-                   (currSpeciesIndexNumber == MISSINGNO &&
-                       generation == 1)) && // But keep MissingNo
-               currSpeciesIndexNumber !=
-                   0 && // Makes sure the Pokemon isn't a blank party space
+    isValid = (currSpeciesIndexNumber <=
+                       CELEBI && // Checks if the Pokemon is beyond the spported
+                                 // Pokemon, excluding Treecko onward for now
                currSpeciesIndexNumber ==
                    externalIndexNumber && // Checks that the Pokemon isn't a
                                           // hybrid or an egg
@@ -883,10 +879,10 @@ bool GBPokemon::convertSpeciesIndexNumber(Gen3Pokemon *newPkmn)
 bool GBPokemon::convertItem(Gen3Pokemon *newPkmn)
 {
 #if ACCESS_POKEDEX
-    if (!is_caught(newPkmn->getSpeciesIndexNumber()))
+    if (!is_caught(getSpeciesIndexNumber()))
     {
         newPkmn->setHeldItem(RARE_CANDY);
-        set_caught(newPkmn->getSpeciesIndexNumber());
+        set_caught(getSpeciesIndexNumber());
     }
     else
     {
@@ -937,8 +933,7 @@ bool GBPokemon::convertEXP(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Conve
             newPkmn->setExpPoints((4 * (currLevel * currLevel * currLevel)) / 5);
             break;
 
-        default: // MissingNo is the only one that should hit default, so match it
-                // to Porygon
+        default: // This should never hit, but leave it so that the compiler isn't mad.
         case EXP_MED_FAST:
             newPkmn->setExpPoints(currLevel * currLevel * currLevel);
             break;
@@ -989,6 +984,7 @@ bool GBPokemon::convertMoves(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Con
                         newPkmn->setPPUpNum(i, getPPUpNum(i)); // Add the PP Bonuses
                     }
                 }
+            }
 
             // Make sure it has at least one move
             int count = 0;
@@ -1025,9 +1021,8 @@ bool GBPokemon::convertMoves(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Con
                 if (swapped == false)
                     break;
             }
+            break;
         }
-        break;
-
         case FAITHFUL:
         case VIRTUAL:
             for (int i = 0; i < 4; i++)

@@ -31,8 +31,8 @@
 // All data was obtained using PokeAPI
 // This data won't compress very well (only 1 byte reduction), so we leave it
 // uncompressed.
-const byte gen_1_index_array[191]{
-    0x00, // Offset the list to remove "off by one" errors
+const byte gen_1_index_array[256]{
+    0x00, // MissingNo.
     0x70, // Rhydon
     0x73, // Kangaskhan
     0x20, // Nidoran♂
@@ -63,8 +63,8 @@ const byte gen_1_index_array[191]{
     0x09, // Blastoise
     0x7F, // Pinsir
     0x72, // Tangela
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x3A, // Growlithe
     0x5F, // Onix
     0x16, // Fearow
@@ -82,26 +82,26 @@ const byte gen_1_index_array[191]{
     0x36, // Psyduck
     0x60, // Drowzee
     0x4C, // Golem
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x7E, // Magmar
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x7D, // Electabuzz
     0x52, // Magneton
     0x6D, // Koffing
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x38, // Mankey
     0x56, // Seel
     0x32, // Diglett
     0x80, // Tauros
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x53, // Farfetch'd
     0x30, // Venonat
     0x95, // Dragonite
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x54, // Doduo
     0x3C, // Poliwag
     0x7C, // Jynx
@@ -111,23 +111,23 @@ const byte gen_1_index_array[191]{
     0x84, // Ditto
     0x34, // Meowth
     0x62, // Krabby
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x25, // Vulpix
     0x26, // Ninetales
     0x19, // Pikachu
     0x1A, // Raichu
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x93, // Dratini
     0x94, // Dragonair
     0x8C, // Kabuto
     0x8D, // Kabutops
     0x74, // Horsea
     0x75, // Seadra
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x1B, // Sandshrew
     0x1C, // Sandslash
     0x8A, // Omanyte
@@ -147,38 +147,38 @@ const byte gen_1_index_array[191]{
     0x0D, // Weedle
     0x0E, // Kakuna
     0x0F, // Beedrill
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x55, // Dodrio
     0x39, // Primeape
     0x33, // Dugtrio
     0x31, // Venomoth
     0x57, // Dewgong
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x0A, // Caterpie
     0x0B, // Metapod
     0x0C, // Butterfree
     0x44, // Machamp
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x37, // Golduck
     0x61, // Hypno
     0x2A, // Golbat
     0x96, // Mewtwo
     0x8F, // Snorlax
     0x81, // Magikarp
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x59, // Muk
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x63, // Kingler
     0x5B, // Cloyster
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x65, // Electrode
     0x24, // Clefable
     0x6E, // Weezing
     0x35, // Persian
     0x69, // Marowak
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x5D, // Haunter
     0x3F, // Abra
     0x41, // Alakazam
@@ -188,13 +188,13 @@ const byte gen_1_index_array[191]{
     0x01, // Bulbasaur
     0x03, // Venusaur
     0x49, // Tentacruel
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x76, // Goldeen
     0x77, // Seaking
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x4D, // Ponyta
     0x4E, // Rapidash
     0x13, // Rattata
@@ -204,25 +204,26 @@ const byte gen_1_index_array[191]{
     0x4A, // Geodude
     0x89, // Porygon
     0x8E, // Aerodactyl
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
     0x51, // Magnemite
-    0xFF, // MissingNo.
-    0xFF, // MissingNo.
+    0x00, // MissingNo.
+    0x00, // MissingNo.
     0x04, // Charmander
     0x07, // Squirtle
     0x05, // Charmeleon
     0x08, // Wartortle
     0x06, // Charizard
-    0xFF, // MissingNo.
-    0xFF, // Kabutops Fossil MissingNo.
-    0xFF, // Aerodactyl Fossil MissingNo.
-    0xFF, // Ghost MissingNo.
+    0x00, // MissingNo.
+    0x00, // Kabutops Fossil MissingNo.
+    0x00, // Aerodactyl Fossil MissingNo.
+    0x00, // Ghost MissingNo.
     0x2B, // Oddish
     0x2C, // Gloom
     0x2D, // Vileplume
     0x45, // Bellsprout
     0x46, // Weepinbell
     0x47, // Victreebel
+    // The rest of the values will be 0x00, which aligns with MissingNo.
 };
 
 // Indexes found here:
@@ -243,13 +244,12 @@ const byte MOVESETS[POKEMON_ARRAY_SIZE][32]{
     // 120         128         136         144         152         160 168 176
     // 184         192         200         208         216         224 232 240
     // 248
-    {0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000,
-        0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000,
-        0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000,
-        0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000,
-        0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000,
-        0b00000000,
-        0b00000000}, // Offset the list to remove "off by one" errors
+    {0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b01000010, 0b00000000,
+        0b00000000, 0b00111001, 0b00000000, 0b00001000, 0b00000111, 0b00001010,
+        0b01000010, 0b11000000, 0b00000000, 0b00000000, 0b01000000, 0b00100000,
+        0b00001000, 0b00001001, 0b11001000, 0b10000100, 0b10000010, 0b00000000,
+        0b10001001, 0b00010001, 0b00000010, 0b10100000, 0b00000001, 0b00000100,
+        0b11001001, 0b00000000}, // MissingNo (A copy of Porygon's)
     {0b00000000, 0b00000011, 0b00000010, 0b00000000, 0b01100010, 0b00000100,
         0b00000000, 0b00000000, 0b00000010, 0b01111101, 0b10000000, 0b00001000,
         0b00000010, 0b10000001, 0b01000000, 0b00000000, 0b00100000, 0b00000000,

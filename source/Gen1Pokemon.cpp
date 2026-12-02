@@ -50,7 +50,7 @@ u32 Gen1Pokemon::getSpeciesIndexNumber()
 
 bool Gen1Pokemon::setSpeciesIndexNumber(byte newVal)
 {
-    for (int i = 0; i < 191; i++)
+    for (int i = 0; i < 256; i++)
     {
         if (gen_1_index_array[i] == newVal)
         {
