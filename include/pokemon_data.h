@@ -57,7 +57,7 @@
 extern const u32 EXP_MAXIMUMS[6];
 extern const u8 GENDER_THRESHOLDS[2][8];
 // the next arrays don't compress well at all. Not worth the decompression overhead.
-extern const byte gen_1_index_array[191];
+extern const byte gen_1_index_array[256];
 extern const u8 EVOLUTIONS[POKEMON_ARRAY_SIZE];
 
 // Unfortunately we can't compress this 8 KB MOVESETS array.

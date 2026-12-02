@@ -2005,11 +2005,11 @@ void load_localized_charset(u16 *output_char_array, byte gen, Language lang)
 #endif
 
     // in the localization_charset_indices list,
-    // gen 1 starts first and every gen has 7 entries (1 per language)
+    // gen 1 starts first and every gen has 8 entries (1 per language plus an empty spot)
     // however, the language values are 1-based, so we need to convert to
     // 0-based
     const u8 lang_index =
-        localization_charset_indices[(gen - 1) * 7 + (lang - 1)];
+        localization_charset_indices[(gen - 1) * 8 + (lang - 1)];
 
 #if ON_GBA
     switch (gen)
