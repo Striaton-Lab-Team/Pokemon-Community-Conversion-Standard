@@ -422,7 +422,7 @@ int Gen3Pokemon::getSize()
     {
         return ANY_VALUE;
     }
-    return getSize();
+    return getSize(); // TODO: actually calculate size of Magikarp.
 }
 
 bool Gen3Pokemon::getIsShiny()
@@ -714,70 +714,40 @@ const DataVarInfo
         {0x20 + 0x04, 1, 30},
     Gen3Pokemon::ability =
         {0x20 + 0x04, 1, 31},
-    Gen3Pokemon::coolNormalContestRibbon =
-        {0x20 + 0x08, 1, 0}, // This is also very silly. Change it.
-    Gen3Pokemon::coolSuperContestRibbon =
-        {0x20 + 0x08, 1, 0},
-    Gen3Pokemon::coolHyperContestRibbon =
-        {0x20 + 0x08, 1, 1},
-    Gen3Pokemon::coolMasterContestRibbon =
-        {0x20 + 0x08, 1, 2},
-    Gen3Pokemon::beautyNormalContestRibbon =
-        {0x20 + 0x08, 1, 3},
-    Gen3Pokemon::beautySuperContestRibbon =
-        {0x20 + 0x08, 1, 4},
-    Gen3Pokemon::beautyHyperContestRibbon =
-        {0x20 + 0x08, 1, 5},
-    Gen3Pokemon::beautyMasterContestRibbon =
-        {0x20 + 0x08, 1, 6},
-    Gen3Pokemon::cuteNormalContestRibbon =
-        {0x20 + 0x08, 1, 7},
-    Gen3Pokemon::cuteSuperContestRibbon =
-        {0x20 + 0x08, 1, 8},
-    Gen3Pokemon::cuteHyperContestRibbon =
-        {0x20 + 0x08, 1, 9},
-    Gen3Pokemon::cuteMasterContestRibbon =
-        {0x20 + 0x08, 1, 10},
-    Gen3Pokemon::smartNormalContestRibbon =
-        {0x20 + 0x08, 1, 11},
-    Gen3Pokemon::smartSuperContestRibbon =
-        {0x20 + 0x08, 1, 12},
-    Gen3Pokemon::smartHyperContestRibbon =
-        {0x20 + 0x08, 1, 13},
-    Gen3Pokemon::smartMasterContestRibbon =
-        {0x20 + 0x08, 1, 14},
-    Gen3Pokemon::toughNormalContestRibbon =
-        {0x20 + 0x08, 1, 15},
-    Gen3Pokemon::toughSuperContestRibbon =
-        {0x20 + 0x08, 1, 16},
-    Gen3Pokemon::toughHyperContestRibbon =
-        {0x20 + 0x08, 1, 17},
-    Gen3Pokemon::toughMasterContestRibbon =
-        {0x20 + 0x08, 1, 18},
+    Gen3Pokemon::coolContestRibbonRank =
+        {0x20 + 0x08, 3, 0}, // This is also very silly. Change it.
+    Gen3Pokemon::beautyContestRibbonRank =
+        {0x20 + 0x08, 3, 3},
+    Gen3Pokemon::cuteContestRibbonRank =
+        {0x20 + 0x08, 3, 6},
+    Gen3Pokemon::smartContestRibbonRank =
+        {0x20 + 0x08, 3, 9},
+    Gen3Pokemon::toughContestRibbonRank =
+        {0x20 + 0x08, 3, 12},
     Gen3Pokemon::championRibbon =
-        {0x20 + 0x08, 1, 19},
+        {0x20 + 0x08, 1, 15},
     Gen3Pokemon::winningRibbon =
-        {0x20 + 0x08, 1, 20},
+        {0x20 + 0x08, 1, 16},
     Gen3Pokemon::victoryRibbon =
-        {0x20 + 0x08, 1, 21},
+        {0x20 + 0x08, 1, 17},
     Gen3Pokemon::artistRibbon =
-        {0x20 + 0x08, 1, 22},
+        {0x20 + 0x08, 1, 18},
     Gen3Pokemon::effortRibbon =
-        {0x20 + 0x08, 1, 23},
+        {0x20 + 0x08, 1, 19},
     Gen3Pokemon::battleChampionRibbon =
-        {0x20 + 0x08, 1, 24},
+        {0x20 + 0x08, 1, 20},
     Gen3Pokemon::regionalChampionRibbon =
-        {0x20 + 0x08, 1, 25},
+        {0x20 + 0x08, 1, 21},
     Gen3Pokemon::nationalChampionRibbon =
-        {0x20 + 0x08, 1, 26},
+        {0x20 + 0x08, 1, 22},
     Gen3Pokemon::countryRibbon =
-        {0x20 + 0x08, 1, 27},
+        {0x20 + 0x08, 1, 23},
     Gen3Pokemon::nationalRibbon =
-        {0x20 + 0x08, 1, 28},
+        {0x20 + 0x08, 1, 24},
     Gen3Pokemon::earthRibbon =
-        {0x20 + 0x08, 1, 29},
-    Gen3Pokemon::unusedRibbons =
-        {0x20 + 0x08, 1, 30},
+        {0x20 + 0x08, 1, 25},
+    Gen3Pokemon::worldRibbon =
+        {0x20 + 0x08, 1, 31},
     Gen3Pokemon::fatefulEncounterObedience =
         {0x20 + 0x08, 1, 31};
 
@@ -790,27 +760,12 @@ const DataVarInfo
         &Gen3Pokemon::specialAttackIVs,
         &Gen3Pokemon::specialDefenseIVs,
 },
-    *Gen3Pokemon::ribbons[31] = {
-        &Gen3Pokemon::coolNormalContestRibbon,
-        &Gen3Pokemon::coolSuperContestRibbon,
-        &Gen3Pokemon::coolHyperContestRibbon,
-        &Gen3Pokemon::coolMasterContestRibbon,
-        &Gen3Pokemon::beautyNormalContestRibbon,
-        &Gen3Pokemon::beautySuperContestRibbon,
-        &Gen3Pokemon::beautyHyperContestRibbon,
-        &Gen3Pokemon::beautyMasterContestRibbon,
-        &Gen3Pokemon::cuteNormalContestRibbon,
-        &Gen3Pokemon::cuteSuperContestRibbon,
-        &Gen3Pokemon::cuteHyperContestRibbon,
-        &Gen3Pokemon::cuteMasterContestRibbon,
-        &Gen3Pokemon::smartNormalContestRibbon,
-        &Gen3Pokemon::smartSuperContestRibbon,
-        &Gen3Pokemon::smartHyperContestRibbon,
-        &Gen3Pokemon::smartMasterContestRibbon,
-        &Gen3Pokemon::toughNormalContestRibbon,
-        &Gen3Pokemon::toughSuperContestRibbon,
-        &Gen3Pokemon::toughHyperContestRibbon,
-        &Gen3Pokemon::toughMasterContestRibbon,
+    *Gen3Pokemon::ribbons[16] = {
+        &Gen3Pokemon::coolContestRibbonRank,
+        &Gen3Pokemon::beautyContestRibbonRank,
+        &Gen3Pokemon::cuteContestRibbonRank,
+        &Gen3Pokemon::smartContestRibbonRank,
+        &Gen3Pokemon::toughContestRibbonRank,
         &Gen3Pokemon::championRibbon,
         &Gen3Pokemon::winningRibbon,
         &Gen3Pokemon::victoryRibbon,

@@ -146,26 +146,11 @@ protected:
         specialDefenseIVs,
         isEgg,
         ability,
-        coolNormalContestRibbon, // This is also very silly. Change it.
-        coolSuperContestRibbon,
-        coolHyperContestRibbon,
-        coolMasterContestRibbon,
-        beautyNormalContestRibbon,
-        beautySuperContestRibbon,
-        beautyHyperContestRibbon,
-        beautyMasterContestRibbon,
-        cuteNormalContestRibbon,
-        cuteSuperContestRibbon,
-        cuteHyperContestRibbon,
-        cuteMasterContestRibbon,
-        smartNormalContestRibbon,
-        smartSuperContestRibbon,
-        smartHyperContestRibbon,
-        smartMasterContestRibbon,
-        toughNormalContestRibbon,
-        toughSuperContestRibbon,
-        toughHyperContestRibbon,
-        toughMasterContestRibbon,
+        coolContestRibbonRank, // This is also very silly. Change it.
+        beautyContestRibbonRank,
+        cuteContestRibbonRank,
+        smartContestRibbonRank,
+        toughContestRibbonRank,
         championRibbon,
         winningRibbon,
         victoryRibbon,
@@ -177,12 +162,12 @@ protected:
         countryRibbon,
         nationalRibbon,
         earthRibbon,
-        unusedRibbons,
+        worldRibbon,
         fatefulEncounterObedience;
 
     static const DataVarInfo
         *IVs[6],
-        *ribbons[31];
+        *ribbons[16];
 #pragma endregion
 
     // This is used to easily print out a Pokemon, when using a standard C++ terminal
