@@ -7,7 +7,7 @@ class Gen2Pokemon : public GBPokemon // The class for gen 2 Pokemon
 {
 public:
     Gen2Pokemon(Language nLang, bool isPartyPkmn = false);
-    byte dataArray[32];
+    byte dataArray[48]; // This needs to be large enough for a Gen 2 party Pokemon
 
     u32 getCurrentHP() { return getVar(g2_currentHP); }
     u32 getHeldItem() { return getVar(g2_heldItem); }

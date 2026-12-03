@@ -54,10 +54,10 @@ bool Gen1Pokemon::setSpeciesIndexNumber(byte newVal)
     {
         if (gen_1_index_array[i] == newVal)
         {
-            return setVar(speciesIndexNumber[1], newVal);
+            return setVar(speciesIndexNumber[1], i);
         }
     }
-    return setVar(speciesIndexNumber[1], newVal);
+    return false;
 }
 
 const DataVarInfo

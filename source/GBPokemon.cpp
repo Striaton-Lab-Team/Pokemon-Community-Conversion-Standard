@@ -415,6 +415,8 @@ void GBPokemon::updateValidity()
     isValid = (currSpeciesIndexNumber <=
                        CELEBI && // Checks if the Pokemon is beyond the spported
                                  // Pokemon, excluding Treecko onward for now
+                !(currSpeciesIndexNumber == 0 && generation == 2) && 
+                // Don't allow MissingNo. (0x00) if it is from Gen 2.
                currSpeciesIndexNumber ==
                    externalIndexNumber && // Checks that the Pokemon isn't a
                                           // hybrid or an egg
@@ -879,7 +881,15 @@ bool GBPokemon::convertSpeciesIndexNumber(Gen3Pokemon *newPkmn)
 bool GBPokemon::convertItem(Gen3Pokemon *newPkmn)
 {
 #if ACCESS_POKEDEX
-    if (!is_caught(getSpeciesIndexNumber()))
+    if (getSpeciesIndexNumber() == MISSINGNO)
+    {
+        newPkmn->setHeldItem(ENIGMA_BERRY);
+        if (!is_caught(MISSINGNO))
+        {
+            set_caught(MISSINGNO);
+        }
+    }
+    else if (!is_caught(getSpeciesIndexNumber()))
     {
         newPkmn->setHeldItem(RARE_CANDY);
         set_caught(getSpeciesIndexNumber());
