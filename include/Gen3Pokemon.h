@@ -167,7 +167,7 @@ protected:
 
     static const DataVarInfo
         *IVs[6],
-        *ribbons[16];
+        *ribbons[17];
 #pragma endregion
 
     // This is used to easily print out a Pokemon, when using a standard C++ terminal

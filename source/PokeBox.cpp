@@ -127,7 +127,7 @@ void PokeBox::convertPkmn(PokemonTables *table, int index)
     // for this freshly converted, unencrypted Pokemon.
     convertedPkmn->setChecksum(convertedPkmn->calculateChecksum());
 
-    delete getPokemon(index); // This is causing issues. Is it needed??
+    delete getPokemon(index);
     boxStorage[index] = convertedPkmn;
 }
 

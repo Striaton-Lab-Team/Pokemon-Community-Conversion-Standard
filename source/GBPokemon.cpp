@@ -112,7 +112,7 @@ void GBPokemon::loadData(Language nLang, const byte pkFileData[], size_t pkFileD
     const byte speciesIndex = pkFileData[1];
 
     const byte *body = pkFileData + bodyOffset;
-    const byte *ot = body + SIZE_1PARTY;
+    const byte *ot = body + (generation == 1 ? SIZE_1PARTY : SIZE_2PARTY);
     const byte *nickname = ot + stringLength;
 
     loadData(nLang, body, nickname, ot, speciesIndex);
@@ -600,7 +600,7 @@ bool GBPokemon::generatePersonalityValueAndIVs(PokemonTables *pokeTable, Gen3Pok
         // If none of those match, roll which IVs should be perfect again.
 
         // THIS IS NOT FINISHED, DO NOT USE!!!
-        while(true){};
+        return false;
         {
         #define MAX_ROLLS_PER_IV 4
             int numPerfect = 3;
@@ -702,7 +702,7 @@ bool GBPokemon::generatePersonalityValueAndIVs(PokemonTables *pokeTable, Gen3Pok
                 }
                 seedA = newPkmn->getNextRand_u16();
                 seedB = newPkmn->getNextRand_u16();
-                pid = seedB | (seedA << 16);
+                pid = seedB | (seedA << 16); // This is backwards, but kept to maintain what it was ORIGINAL(ly)
                 newPkmn->setPersonalityValue(pid);
             } while (!(
                 newPkmn->getAbilityFromPersonalityValue() == newPkmn->internalAbility &&
@@ -949,9 +949,17 @@ bool GBPokemon::convertEXP(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Conve
             break;
 
         case EXP_MED_SLOW:
-            newPkmn->setExpPoints(((6 * currLevel * currLevel * currLevel) / 5) -
+        {
+            // This function has the Experience Underflow Glitch, so double check for that
+            int val = ((6 * currLevel * currLevel * currLevel) / 5) -
                                 (15 * currLevel * currLevel) + (100 * currLevel) -
-                                140);
+                                140;
+            if (val < 0)
+            {
+                val = 0;
+            }
+            newPkmn->setExpPoints(val);
+        }
             break;
 
         case EXP_SLOW:

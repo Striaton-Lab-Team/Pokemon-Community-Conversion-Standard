@@ -422,7 +422,7 @@ int Gen3Pokemon::getSize()
     {
         return ANY_VALUE;
     }
-    return getSize(); // TODO: actually calculate size of Magikarp.
+    return 0; // TODO: actually calculate size of Magikarp.
 }
 
 bool Gen3Pokemon::getIsShiny()
@@ -747,7 +747,7 @@ const DataVarInfo
     Gen3Pokemon::earthRibbon =
         {0x20 + 0x08, 1, 25},
     Gen3Pokemon::worldRibbon =
-        {0x20 + 0x08, 1, 31},
+        {0x20 + 0x08, 1, 26},
     Gen3Pokemon::fatefulEncounterObedience =
         {0x20 + 0x08, 1, 31};
 
@@ -760,7 +760,7 @@ const DataVarInfo
         &Gen3Pokemon::specialAttackIVs,
         &Gen3Pokemon::specialDefenseIVs,
 },
-    *Gen3Pokemon::ribbons[16] = {
+    *Gen3Pokemon::ribbons[17] = {
         &Gen3Pokemon::coolContestRibbonRank,
         &Gen3Pokemon::beautyContestRibbonRank,
         &Gen3Pokemon::cuteContestRibbonRank,
@@ -777,5 +777,6 @@ const DataVarInfo
         &Gen3Pokemon::countryRibbon,
         &Gen3Pokemon::nationalRibbon,
         &Gen3Pokemon::earthRibbon,
+        &Gen3Pokemon::worldRibbon,
 };
 #pragma endregion
