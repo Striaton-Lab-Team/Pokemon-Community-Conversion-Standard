@@ -684,9 +684,9 @@ const DataVarInfo
 const DataVarInfo
 
     // data section M
-    Gen3Pokemon::pokerusStrain =
-        {0x20 + 0x00, 4, 0},
     Gen3Pokemon::pokerusDaysRemaining =
+        {0x20 + 0x00, 4, 0},
+    Gen3Pokemon::pokerusStrain =
         {0x20 + 0x00, 4, 4},
     Gen3Pokemon::metLocation =
         {0x20 + 0x01, 8, 0},
