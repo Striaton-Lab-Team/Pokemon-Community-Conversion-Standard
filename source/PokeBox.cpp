@@ -81,7 +81,14 @@ void PokeBox::reset()
 // This used to load our data in from an array
 void PokeBox::loadData(int generation, Language nLang, const byte nDataArray[])
 {
-    for (int pkmnIndex = 0; pkmnIndex < nDataArray[0]; pkmnIndex++)
+    int pkmnCount = nDataArray[0];
+    int maxPkmn = (nLang == JAPANESE) ? 30 : 20;
+
+    if (pkmnCount > maxPkmn)
+    {
+        pkmnCount = maxPkmn;
+    }
+    for (int pkmnIndex = 0; pkmnIndex < pkmnCount; pkmnIndex++)
     {
         GBPokemon *newPkmn = nullptr;
         if (generation == 1)
@@ -93,7 +100,6 @@ void PokeBox::loadData(int generation, Language nLang, const byte nDataArray[])
             newPkmn = new Gen2Pokemon(nLang);
         }
 
-        int maxPkmn = (nLang == JAPANESE) ? 30 : 20;
         int externalIDOffset = 1;
         int dataOffset = externalIDOffset + (maxPkmn * 1) + 1;
         int trainerNameOffset = dataOffset + (maxPkmn * newPkmn->dataArraySize);
