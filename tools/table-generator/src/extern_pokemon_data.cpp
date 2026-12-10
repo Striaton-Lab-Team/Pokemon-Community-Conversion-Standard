@@ -4449,7 +4449,7 @@ extern const byte EVENT_PKMN[8][80]{
 };
 
 const u8 TYPES[POKEMON_ARRAY_SIZE][2]{
-    {0x0, 0x0},   // Missingno is ???/???
+    {0x9, 0x0},   // Missingno is bird/normal
     {0xc, 0x3},   // Bulbasaur is grass/poison
     {0xc, 0x3},   // Ivysaur is grass/poison
     {0xc, 0x3},   // Venusaur is grass/poison
