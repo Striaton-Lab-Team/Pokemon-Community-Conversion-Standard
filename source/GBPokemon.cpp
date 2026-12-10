@@ -404,7 +404,7 @@ bool GBPokemon::loadEvent(PokemonTables *pokeTable, Gen3Pokemon *newPkmn, Conver
     int val = getExpPoints();
     if (val < 560) // Mew and Celebi are both Medium Slow, 560 is level 10
     {
-        setExpPoints(560);
+        newPkmn->setExpPoints(560);
     }
     return true;
 }
@@ -451,15 +451,15 @@ bool GBPokemon::externalConvertNickname(PokemonTables *pokeTable, byte outputArr
 u32 GBPokemon::getIndividualDataChecksum()
 {
     u32 out = 
-    getDV(HP)       << 0  |
-    getDV(ATTACK)   << 4  |
-    getDV(DEFENSE)  << 8  |
+    getDV(ATTACK)   << 0  |
+    getDV(DEFENSE)  << 4  |
+    getDV(SPEED)    << 8  |
     getDV(SPECIAL)  << 12 |
     getTrainerID()  << 16;
 
     for(int i = 0; i < 4; i++)
     {
-        out |= getSpeciesIndexNumber();
+        out ^= getSpeciesIndexNumber() << (i * 8);
     }
     return out;
 }

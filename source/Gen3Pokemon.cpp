@@ -387,7 +387,7 @@ Nature Gen3Pokemon::getNature()
 
 Gender Gen3Pokemon::getGender(PokemonTables *pokeTable)
 {
-    byte index = getSpeciesIndexNumber();
+    u32 index = getSpeciesIndexNumber();
     u32 threshold = pokeTable->get_gender_threshold(index, true);
 
     switch (threshold)
@@ -422,7 +422,7 @@ int Gen3Pokemon::getSize()
     {
         return ANY_VALUE;
     }
-    return 0; // TODO: actually calculate size of Magikarp.
+    return ANY_VALUE; // TODO: actually calculate size of Magikarp.
 }
 
 bool Gen3Pokemon::getIsShiny()
