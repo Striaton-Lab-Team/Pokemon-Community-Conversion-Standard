@@ -1407,15 +1407,7 @@ bool GBPokemon::convertGameOfOrigin(Gen3Pokemon *newPkmn, ConversionMethod metho
 
 bool GBPokemon::convertPokeball(Gen3Pokemon *newPkmn)
 {
-    if (getSpeciesIndexNumber() == MISSINGNO)
-    {
-        newPkmn->setPokeballCaughtIn(MASTER);
-    }
-    else
-    {
-        newPkmn->setPokeballCaughtIn(POKE);
-    }
-
+    newPkmn->setPokeballCaughtIn(POKE);
     return true;
 }
 
