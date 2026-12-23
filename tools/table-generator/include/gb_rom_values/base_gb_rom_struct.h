@@ -35,6 +35,11 @@ extern "C"
 #define GOLD_ID 4
 #define SILVER_ID 5
 #define CRYSTAL_ID 6
+#define YELLOW_LEGACY_ID 7
+#define CRYSTAL_LEGACY_ID 8
+#define PURERED_ID 9
+#define PUREBLUE_ID 10
+#define PUREGREEN_ID 11
 
 #define METHOD_NEWLINE 0
 #define METHOD_MEW 1
