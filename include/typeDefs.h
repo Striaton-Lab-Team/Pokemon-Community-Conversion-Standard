@@ -928,6 +928,12 @@ enum Version
     GOLD,
     SILVER,
     CRYSTAL,
+    YELLOW_LEGACY,
+    CRYSTAL_LEGACY,
+    PURERED,
+    PUREBLUE,
+    PUREGREEN,
+    NUM_VERSIONS,
 };
 
 enum class Endianness
