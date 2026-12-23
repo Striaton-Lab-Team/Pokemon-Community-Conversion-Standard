@@ -58,6 +58,7 @@ bool PokeBox::removePokemon(int index)
 {
     if (index < currIndex)
     {
+        delete boxStorage[index];
         for (int i = index; i < (currIndex - 1); i++)
         {
             boxStorage[i] = boxStorage[i + 1];
@@ -187,7 +188,7 @@ bool PokeBox::getContainsMissingNo()
 	for (int i = 0; i < getNumInBox(); i++)
 	{
 
-		out |= 
+		out |= getPokemon(i)->isValid &&
         getPokemon(i)->getSpeciesIndexNumber() == MISSINGNO;
 	}
 	return out;
